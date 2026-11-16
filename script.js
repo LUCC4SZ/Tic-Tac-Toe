@@ -1,20 +1,23 @@
 const gameboard = (() => {
     const cells = [];
-    return cells;
-})
 
-function createGameboard(){
-    return arr = [];
-}
+    const takePlayerInput = (player) => {
+        const position = Math.floor(Math.random() * 9);
+        cells[position] = player.mark;
+    }
+
+    return {cells, takePlayerInput};
+})();
+
+const playerOne = createPlayer("Lucca", "X");
+const playerTwo = createPlayer("Begoodey", "O");
+
+gameboard.takePlayerInput(playerOne)
+gameboard.takePlayerInput(playerTwo);
+console.log(gameboard.cells);
 
 function createPlayer(name, mark) {
     return {name, mark};
-}
-
-function getPlayerMove(player) {
-    const position = Math.floor(Math.random() * 9);
-    const mark = player.mark;
-    return {mark, position};
 }
 
 function checkRows(rowIndex) {
@@ -113,9 +116,3 @@ function playGame() {
         console.log("Winner!");
     }
 }
-
-const playerOne = createPlayer("Lucca", "X");
-const playerTwo = createPlayer("Begoodey", "O");
-
-playGame(gameboard);
-console.log(gameboard);

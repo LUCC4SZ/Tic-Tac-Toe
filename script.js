@@ -1,3 +1,8 @@
+const gameboard = (() => {
+    const cells = [];
+    return cells;
+})
+
 function createGameboard(){
     return arr = [];
 }
@@ -108,8 +113,6 @@ function playGame() {
         console.log("Winner!");
     }
 }
-
-const gameboard = createGameboard();
 
 const playerOne = createPlayer("Lucca", "X");
 const playerTwo = createPlayer("Begoodey", "O");

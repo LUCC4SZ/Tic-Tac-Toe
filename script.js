@@ -10,13 +10,12 @@ const gameboard = (() => {
 })();
 
 const gameflow = (() => {
-    const globalHistory = [];
 
     const playTurn = (player) => {
         gameboard.takePlayerInput(player);
     }
 
-    return {globalHistory, playTurn};
+    return {playTurn};
 })();
 
 function createPlayer(name, mark) {
@@ -26,12 +25,19 @@ function createPlayer(name, mark) {
 const playerOne = createPlayer("Lucca", "X");
 const playerTwo = createPlayer("Begoodey", "O");
 
-gameboard.takePlayerInput(playerOne)
-gameboard.takePlayerInput(playerTwo);
-console.log(gameboard.cells);
-console.log(gameflow.globalHistory);
-console.log(gameflow.playTurn(playerOne));
-console.log(gameboard.cells);
+for (let i = 0; i < 10; i++) {
+    i % 2 == 0?
+    gameflow.playTurn(playerTwo):
+    gameflow.playTurn(playerOne);
+    console.log(gameboard.cells);
+}
+
+// gameboard.takePlayerInput(playerOne)
+// gameboard.takePlayerInput(playerTwo);
+// console.log(gameboard.cells);
+// console.log(gameflow.globalHistory);
+// console.log(gameflow.playTurn(playerOne));
+// console.log(gameboard.cells);
 
 function checkRows(rowIndex) {
     if (rowIndex !== undefined) {

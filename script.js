@@ -11,11 +11,16 @@ const gameboard = (() => {
 
 const gameflow = (() => {
     const globalHistory = [];
-    return globalHistory;
-})
+
+    const playTurn = (player) => {
+        gameboard.takePlayerInput(player);
+    }
+
+    return {globalHistory, playTurn};
+})();
 
 function createPlayer(name, mark) {
-    return {name, mark, personalHistory};
+    return {name, mark};
 }
 
 const playerOne = createPlayer("Lucca", "X");
@@ -23,6 +28,9 @@ const playerTwo = createPlayer("Begoodey", "O");
 
 gameboard.takePlayerInput(playerOne)
 gameboard.takePlayerInput(playerTwo);
+console.log(gameboard.cells);
+console.log(gameflow.globalHistory);
+console.log(gameflow.playTurn(playerOne));
 console.log(gameboard.cells);
 
 function checkRows(rowIndex) {

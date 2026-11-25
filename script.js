@@ -1,18 +1,15 @@
 const gameboard = (() => {
     const cells = [];
 
-    const takePlayerInput = (player) => {
-        const position = Math.floor(Math.random() * 9);
-        cells[position] = player.mark;
-    }
-
-    return {cells, takePlayerInput};
+    return {cells};
 })();
 
 const gameflow = (() => {
 
     const playTurn = (player) => {
-        gameboard.takePlayerInput(player);
+        const marker = player.mark;
+        const position = Math.floor(Math.random() * 9);
+        return {marker, position}
     }
 
     return {playTurn};
@@ -25,12 +22,16 @@ function createPlayer(name, mark) {
 const playerOne = createPlayer("Lucca", "X");
 const playerTwo = createPlayer("Begoodey", "O");
 
-for (let i = 0; i < 10; i++) {
-    i % 2 == 0?
-    gameflow.playTurn(playerTwo):
-    gameflow.playTurn(playerOne);
-    console.log(gameboard.cells);
-}
+console.log(gameflow.playTurn(playerOne));
+console.log(gameflow.playTurn(playerTwo));
+console.log(gameboard.cells[0] != undefined);
+
+// for (let i = 0; i < 10; i++) {
+//     i % 2 == 0?
+//     gameflow.playTurn(playerTwo):
+//     gameflow.playTurn(playerOne);
+//     console.log(gameboard.cells);
+// }
 
 // gameboard.takePlayerInput(playerOne)
 // gameboard.takePlayerInput(playerTwo);

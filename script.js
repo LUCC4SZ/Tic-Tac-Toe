@@ -12,10 +12,8 @@ const gameboard = (() => {
 
 const gameflow = (() => {
 
-    const playTurn = (player) => {
-        const marker = player.mark;
-        const position = Math.floor(Math.random() * 9);
-        return {marker, position}
+    const playTurn = () => {
+        return Math.floor(Math.random() * 9);
     }
 
     return {playTurn};

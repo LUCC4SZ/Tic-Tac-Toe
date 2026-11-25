@@ -7,7 +7,11 @@ const gameboard = (() => {
         return validPosition;
     }
 
-    return {cells, checkCell};
+    const takePlayerInput = (mark, position) => {
+        cells[position] = mark;
+    }
+
+    return {checkCell, takePlayerInput};
 })();
 
 const gameflow = (() => {
@@ -29,11 +33,11 @@ const playerTwo = createPlayer("Begoodey", "O");
 console.log(gameflow.playTurn(playerOne));
 console.log(gameflow.playTurn(playerTwo));
 console.log(gameboard.checkCell(0));
-gameboard.cells.push('X');
 console.log(gameboard.checkCell(0));
 
 for (let i = 1; i < 10; i++) {
     let play;
+    console.log(`Turno ${i}`);
     if (i % 2 == 0) {
         do {
             console.log("Turno del jugador 2");
@@ -42,6 +46,7 @@ for (let i = 1; i < 10; i++) {
             console.log("Intentando...");
         } while (gameboard.checkCell(play));
         console.log("Conseguido!");
+        gameboard.takePlayerInput(playerTwo.mark, play);
         // Insert player two mark in available position
     }  else {
         do {
@@ -51,6 +56,7 @@ for (let i = 1; i < 10; i++) {
             console.log("Intentando...");
         } while (gameboard.checkCell(play));
         console.log("Conseguido!");
+        gameboard.takePlayerInput(playerOne.mark, play);
         // Insert player one mark in available position
     }
 }

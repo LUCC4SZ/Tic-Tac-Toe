@@ -32,6 +32,29 @@ console.log(gameboard.checkCell(0));
 gameboard.cells.push('X');
 console.log(gameboard.checkCell(0));
 
+for (let i = 1; i < 10; i++) {
+    let play;
+    if (i % 2 == 0) {
+        do {
+            console.log("Turno del jugador 2");
+            play = gameflow.playTurn();
+            console.log(play);
+            console.log("Intentando...");
+        } while (gameboard.checkCell(play));
+        console.log("Conseguido!");
+        // Insert player two mark in available position
+    }  else {
+        do {
+            console.log("Turno del jugador 1");
+            play = gameflow.playTurn();
+            console.log(play);
+            console.log("Intentando...");
+        } while (gameboard.checkCell(play));
+        console.log("Conseguido!");
+        // Insert player one mark in available position
+    }
+}
+
 // for (let i = 0; i < 10; i++) {
 //     i % 2 == 0?
 //     gameflow.playTurn(playerTwo):

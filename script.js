@@ -1,7 +1,13 @@
 const gameboard = (() => {
     const cells = [];
 
-    return {cells};
+    const checkCell = (cellPosition) => {
+        let validPosition;
+        cells[cellPosition] == undefined? validPosition = true: validPosition = false;
+        return validPosition;
+    }
+
+    return {cells, checkCell};
 })();
 
 const gameflow = (() => {
@@ -24,7 +30,9 @@ const playerTwo = createPlayer("Begoodey", "O");
 
 console.log(gameflow.playTurn(playerOne));
 console.log(gameflow.playTurn(playerTwo));
-console.log(gameboard.cells[0] != undefined);
+console.log(gameboard.checkCell(0));
+gameboard.cells.push('X');
+console.log(gameboard.checkCell(0));
 
 // for (let i = 0; i < 10; i++) {
 //     i % 2 == 0?

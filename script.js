@@ -44,7 +44,7 @@ for (let i = 1; i < 10; i++) {
             play = gameflow.playTurn();
             console.log(play);
             console.log("Intentando...");
-        } while (gameboard.checkCell(play));
+        } while (!gameboard.checkCell(play));
         console.log("Conseguido!");
         gameboard.takePlayerInput(playerTwo.mark, play);
         // Insert player two mark in available position
@@ -54,7 +54,7 @@ for (let i = 1; i < 10; i++) {
             play = gameflow.playTurn();
             console.log(play);
             console.log("Intentando...");
-        } while (gameboard.checkCell(play));
+        } while (!gameboard.checkCell(play));
         console.log("Conseguido!");
         gameboard.takePlayerInput(playerOne.mark, play);
         // Insert player one mark in available position

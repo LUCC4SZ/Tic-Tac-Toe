@@ -120,29 +120,6 @@ for (let i = 1; i < 10; i++) {
     }
 }
 
-function checkDiagonals(diagonalIndex) {
-    if (diagonalIndex !== undefined) {
-        switch (diagonalIndex) {
-            case 0:
-                if (gameboard[diagonalIndex] == gameboard[diagonalIndex + 4]
-                    && gameboard[diagonalIndex] == gameboard[diagonalIndex + 8]) {
-                        console.log(`Winning lane: ${diagonalIndex} + ${diagonalIndex + 4} + ${diagonalIndex + 8}`);
-                        return true;
-                    } else {
-                        return false;
-                    }
-            case 2:
-                if (gameboard[diagonalIndex] == gameboard[diagonalIndex + 2]
-                    && gameboard[diagonalIndex] == gameboard[diagonalIndex + 4]) {
-                        console.log(`Winning lane: ${diagonalIndex} + ${diagonalIndex + 2} + ${diagonalIndex + 4}`);
-                        return true;
-                    } else {
-                        return false;
-                    }
-        }
-    }
-}
-
 function checkGameboard() {
     console.log("------------------------");
     let winningCondition = false;

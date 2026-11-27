@@ -31,8 +31,12 @@ const gameflow = (() => {
     }
 
     const checkRows = (board, position) => {
-        if (board[position] == board[position + 1] && board[position] == board[position + 2]) {
-            return true;
+        if (board[position] !== undefined) {
+            if (board[position] == board[position + 1] && board[position] == board[position + 2]) {
+                return true;
+            } else {
+                return false;
+            }
         } else {
             return false;
         }
@@ -55,8 +59,6 @@ for (let i = 1; i < 10; i++) {
         console.log("Turno del jugador 2");
         do {
             play = gameflow.playTurn();
-            console.log(play);
-            console.log("Intentando...");
         } while (!gameboard.checkCell(play));
         console.log("Conseguido!");
         gameboard.takePlayerInput(playerTwo.mark, play);
@@ -65,8 +67,6 @@ for (let i = 1; i < 10; i++) {
         console.log("Turno del jugador 1");
         do {
             play = gameflow.playTurn();
-            console.log(play);
-            console.log("Intentando...");
         } while (!gameboard.checkCell(play));
         console.log("Conseguido!");
         gameboard.takePlayerInput(playerOne.mark, play);

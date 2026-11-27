@@ -25,7 +25,6 @@ const gameboard = (() => {
 })();
 
 const gameflow = (() => {
-
     const playTurn = () => {
         return Math.floor(Math.random() * 9);
     }
@@ -85,10 +84,12 @@ function createPlayer(name, mark) {
 const playerOne = createPlayer("Lucca", "X");
 const playerTwo = createPlayer("Begoodey", "O");
 
-for (let i = 1; i < 10; i++) {
+let winnerFound = true;
+let turns = 1;
+while (!winnerFound || turns < 10) {
     let play;
-    console.log(`Turno ${i}`);
-    if (i % 2 == 0) {
+    console.log(`Turno ${turns}`);
+    if (turns % 2 == 0) {
         console.log("Turno del jugador 2");
         do {
             play = gameflow.playTurn();
@@ -105,11 +106,12 @@ for (let i = 1; i < 10; i++) {
         gameboard.takePlayerInput(playerOne.mark, play);
         gameboard.showBoard();
     }
-    if (i >= 5) {
+    if (turns >= 5) {
         console.log("Checking rows");
         console.log(gameflow.checkRows(gameboard.board(), 0));
         console.log(gameflow.checkRows(gameboard.board(), 3));
         console.log(gameflow.checkRows(gameboard.board(), 6));
+        if (gameflow.checkRows(gameboard.board(), 0)) break;
         console.log("Checking columns");
         console.log(gameflow.checkColumns(gameboard.board(), 0));
         console.log(gameflow.checkColumns(gameboard.board(), 1));
@@ -118,6 +120,7 @@ for (let i = 1; i < 10; i++) {
         console.log(gameflow.checkDiagonals(gameboard.board(), 0));
         console.log(gameflow.checkDiagonals(gameboard.board(), 2));
     }
+    turns++;
 }
 
 function checkGameboard() {

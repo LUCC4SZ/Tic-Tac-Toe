@@ -1,6 +1,12 @@
 const gameboard = (() => {
     const cells = [];
 
+    const showBoard = () => {
+        console.log(`|${cells[0]}|${cells[1]}|${cells[2]}|`);
+        console.log(`|${cells[3]}|${cells[4]}|${cells[5]}|`);
+        console.log(`|${cells[6]}|${cells[7]}|${cells[8]}|`);
+    }
+
     const checkCell = (cellPosition) => {
         let validPosition;
         cells[cellPosition] == undefined? validPosition = true: validPosition = false;
@@ -11,7 +17,7 @@ const gameboard = (() => {
         cells[position] = mark;
     }
 
-    return {checkCell, takePlayerInput};
+    return {showBoard, checkCell, takePlayerInput};
 })();
 
 const gameflow = (() => {
@@ -56,7 +62,7 @@ for (let i = 1; i < 10; i++) {
     }
 }
 
-
+gameboard.showBoard();
 
 function checkRows(rowIndex) {
     if (rowIndex !== undefined) {

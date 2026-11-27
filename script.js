@@ -1,6 +1,10 @@
 const gameboard = (() => {
     const cells = [];
 
+    const board = () => {
+        return cells;
+    }
+
     const showBoard = () => {
         console.log(`|${cells[0]}|${cells[1]}|${cells[2]}|`);
         console.log(`|${cells[3]}|${cells[4]}|${cells[5]}|`);
@@ -17,7 +21,7 @@ const gameboard = (() => {
         cells[position] = mark;
     }
 
-    return {showBoard, checkCell, takePlayerInput};
+    return {board, showBoard, checkCell, takePlayerInput};
 })();
 
 const gameflow = (() => {
@@ -26,7 +30,15 @@ const gameflow = (() => {
         return Math.floor(Math.random() * 9);
     }
 
-    return {playTurn};
+    const checkRows = (board, position) => {
+        if (board[position] == board[position + 1] && board[position] == board[position + 2]) {
+            return true;
+        } else {
+            return false;
+        }
+    }
+
+    return {playTurn, checkRows};
 })();
 
 function createPlayer(name, mark) {
@@ -59,6 +71,11 @@ for (let i = 1; i < 10; i++) {
         console.log("Conseguido!");
         gameboard.takePlayerInput(playerOne.mark, play);
         gameboard.showBoard();
+    }
+    if (i >= 5) {
+        console.log(gameflow.checkRows(gameboard.board(), 0));
+        console.log(gameflow.checkRows(gameboard.board(), 3));
+        console.log(gameflow.checkRows(gameboard.board(), 6));
     }
 }
 

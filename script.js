@@ -54,7 +54,28 @@ const gameflow = (() => {
         }
     }
 
-    return {playTurn, checkRows, checkColumns};
+    const checkDiagonals = (board, position) => {
+        if (board[position] !== undefined) {
+            switch (position) {
+                case 0:
+                    if (board[position] == board[position + 4] && board[position] == board[position + 8]) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+                case 2:
+                    if (board[position] == board[position + 2] && board[position] == board[position + 4]) {
+                        return true;
+                    } else {
+                        return false;
+                    }
+            }
+        } else {
+            return false;
+        }
+    }
+
+    return {playTurn, checkRows, checkColumns, checkDiagonals};
 })();
 
 function createPlayer(name, mark) {
@@ -93,17 +114,9 @@ for (let i = 1; i < 10; i++) {
         console.log(gameflow.checkColumns(gameboard.board(), 0));
         console.log(gameflow.checkColumns(gameboard.board(), 1));
         console.log(gameflow.checkColumns(gameboard.board(), 2));
-    }
-}
-
-function checkColumns(columnIndex) {
-    if (columnIndex !== undefined) {
-        if (gameboard[columnIndex] == gameboard[columnIndex + 3] && gameboard[columnIndex] == gameboard[columnIndex + 6]) {
-            console.log(`Winning lane: ${columnIndex} + ${columnIndex + 3} + ${columnIndex + 6}`);
-            return true;
-        } else {
-            return false;
-        }
+        console.log("Checking diagonals");
+        console.log(gameflow.checkDiagonals(gameboard.board(), 0));
+        console.log(gameflow.checkDiagonals(gameboard.board(), 2));
     }
 }
 

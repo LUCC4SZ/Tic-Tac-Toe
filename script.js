@@ -30,17 +30,12 @@ function createPlayer(name, mark) {
 const playerOne = createPlayer("Lucca", "X");
 const playerTwo = createPlayer("Begoodey", "O");
 
-console.log(gameflow.playTurn(playerOne));
-console.log(gameflow.playTurn(playerTwo));
-console.log(gameboard.checkCell(0));
-console.log(gameboard.checkCell(0));
-
 for (let i = 1; i < 10; i++) {
     let play;
     console.log(`Turno ${i}`);
     if (i % 2 == 0) {
+        console.log("Turno del jugador 2");
         do {
-            console.log("Turno del jugador 2");
             play = gameflow.playTurn();
             console.log(play);
             console.log("Intentando...");
@@ -49,8 +44,8 @@ for (let i = 1; i < 10; i++) {
         gameboard.takePlayerInput(playerTwo.mark, play);
         // Insert player two mark in available position
     }  else {
+        console.log("Turno del jugador 1");
         do {
-            console.log("Turno del jugador 1");
             play = gameflow.playTurn();
             console.log(play);
             console.log("Intentando...");
@@ -61,19 +56,7 @@ for (let i = 1; i < 10; i++) {
     }
 }
 
-// for (let i = 0; i < 10; i++) {
-//     i % 2 == 0?
-//     gameflow.playTurn(playerTwo):
-//     gameflow.playTurn(playerOne);
-//     console.log(gameboard.cells);
-// }
 
-// gameboard.takePlayerInput(playerOne)
-// gameboard.takePlayerInput(playerTwo);
-// console.log(gameboard.cells);
-// console.log(gameflow.globalHistory);
-// console.log(gameflow.playTurn(playerOne));
-// console.log(gameboard.cells);
 
 function checkRows(rowIndex) {
     if (rowIndex !== undefined) {

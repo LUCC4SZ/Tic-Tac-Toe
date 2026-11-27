@@ -42,7 +42,19 @@ const gameflow = (() => {
         }
     }
 
-    return {playTurn, checkRows};
+    const checkColumns = (board, position) => {
+        if (board[position] !== undefined) {
+            if (board[position] == board[position + 3] && board[position] == board[position + 6]) {
+                return true;
+            } else {
+                return false;
+            }
+        } else {
+            return false;
+        }
+    }
+
+    return {playTurn, checkRows, checkColumns};
 })();
 
 function createPlayer(name, mark) {
@@ -60,7 +72,7 @@ for (let i = 1; i < 10; i++) {
         do {
             play = gameflow.playTurn();
         } while (!gameboard.checkCell(play));
-        console.log("Conseguido!");
+        console.log("Jugador 2 marca posicion: " + play);
         gameboard.takePlayerInput(playerTwo.mark, play);
         gameboard.showBoard();
     }  else {
@@ -68,25 +80,19 @@ for (let i = 1; i < 10; i++) {
         do {
             play = gameflow.playTurn();
         } while (!gameboard.checkCell(play));
-        console.log("Conseguido!");
+        console.log("Jugador 1 marca posicion: " + play);
         gameboard.takePlayerInput(playerOne.mark, play);
         gameboard.showBoard();
     }
     if (i >= 5) {
+        console.log("Checking rows");
         console.log(gameflow.checkRows(gameboard.board(), 0));
         console.log(gameflow.checkRows(gameboard.board(), 3));
         console.log(gameflow.checkRows(gameboard.board(), 6));
-    }
-}
-
-function checkRows(rowIndex) {
-    if (rowIndex !== undefined) {
-        if (gameboard[rowIndex] == gameboard[rowIndex + 1] && gameboard[rowIndex] == gameboard[rowIndex + 2]) {
-            console.log(`Winning lane: ${rowIndex} + ${rowIndex + 1} + ${rowIndex + 2}`)
-            return true;
-        } else {
-            return false;
-        }
+        console.log("Checking columns");
+        console.log(gameflow.checkColumns(gameboard.board(), 0));
+        console.log(gameflow.checkColumns(gameboard.board(), 1));
+        console.log(gameflow.checkColumns(gameboard.board(), 2));
     }
 }
 

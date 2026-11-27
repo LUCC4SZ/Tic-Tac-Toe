@@ -48,7 +48,7 @@ for (let i = 1; i < 10; i++) {
         } while (!gameboard.checkCell(play));
         console.log("Conseguido!");
         gameboard.takePlayerInput(playerTwo.mark, play);
-        // Insert player two mark in available position
+        gameboard.showBoard();
     }  else {
         console.log("Turno del jugador 1");
         do {
@@ -58,11 +58,9 @@ for (let i = 1; i < 10; i++) {
         } while (!gameboard.checkCell(play));
         console.log("Conseguido!");
         gameboard.takePlayerInput(playerOne.mark, play);
-        // Insert player one mark in available position
+        gameboard.showBoard();
     }
 }
-
-gameboard.showBoard();
 
 function checkRows(rowIndex) {
     if (rowIndex !== undefined) {

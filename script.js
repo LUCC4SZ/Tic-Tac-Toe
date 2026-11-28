@@ -6,9 +6,11 @@ const gameboard = (() => {
     }
 
     const showBoard = () => {
+        console.log("-------------------------------------");
         console.log(`|${cells[0]}|${cells[1]}|${cells[2]}|`);
         console.log(`|${cells[3]}|${cells[4]}|${cells[5]}|`);
         console.log(`|${cells[6]}|${cells[7]}|${cells[8]}|`);
+        console.log("-------------------------------------");
     }
 
     const checkCell = (cellPosition) => {
@@ -84,75 +86,65 @@ function createPlayer(name, mark) {
 const playerOne = createPlayer("Lucca", "X");
 const playerTwo = createPlayer("Begoodey", "O");
 
-let winnerFound = true;
 let turns = 1;
-while (!winnerFound || turns < 10) {
+while (turns < 10) {
     let play;
-    console.log(`Turno ${turns}`);
+    console.log(`Turn ${turns}`);
     if (turns % 2 == 0) {
-        console.log("Turno del jugador 2");
+        console.log("Player 2 turn");
         do {
             play = gameflow.playTurn();
         } while (!gameboard.checkCell(play));
-        console.log("Jugador 2 marca posicion: " + play);
+        console.log("Player 2 marks on: " + play);
         gameboard.takePlayerInput(playerTwo.mark, play);
         gameboard.showBoard();
     }  else {
-        console.log("Turno del jugador 1");
+        console.log("Player 1 turn");
         do {
             play = gameflow.playTurn();
         } while (!gameboard.checkCell(play));
-        console.log("Jugador 1 marca posicion: " + play);
+        console.log("Player 1 marks on: " + play);
         gameboard.takePlayerInput(playerOne.mark, play);
         gameboard.showBoard();
     }
     if (turns >= 5) {
         console.log("Checking rows");
-        console.log(gameflow.checkRows(gameboard.board(), 0));
-        console.log(gameflow.checkRows(gameboard.board(), 3));
-        console.log(gameflow.checkRows(gameboard.board(), 6));
-        if (gameflow.checkRows(gameboard.board(), 0)) break;
+        if (gameflow.checkRows(gameboard.board(), 0)) {
+            console.log(gameflow.checkRows(gameboard.board(), 0));
+            break;
+        }
+        if (gameflow.checkRows(gameboard.board(), 3)) {
+            console.log(gameflow.checkRows(gameboard.board(), 3));
+            break;
+        }
+        if (gameflow.checkRows(gameboard.board(), 6)) {
+            console.log(gameflow.checkRows(gameboard.board(), 6));
+            break;
+        }
         console.log("Checking columns");
-        console.log(gameflow.checkColumns(gameboard.board(), 0));
-        console.log(gameflow.checkColumns(gameboard.board(), 1));
-        console.log(gameflow.checkColumns(gameboard.board(), 2));
+        if (gameflow.checkColumns(gameboard.board(), 0)) {
+            console.log(gameflow.checkColumns(gameboard.board(), 0));
+            break;
+        }
+        if (gameflow.checkColumns(gameboard.board(), 1)) {
+            console.log(gameflow.checkColumns(gameboard.board(), 1));
+            break;
+        }
+        if (gameflow.checkColumns(gameboard.board(), 2)) {
+            console.log(gameflow.checkColumns(gameboard.board(), 2));
+            break;
+        }
         console.log("Checking diagonals");
-        console.log(gameflow.checkDiagonals(gameboard.board(), 0));
-        console.log(gameflow.checkDiagonals(gameboard.board(), 2));
+        if (gameflow.checkDiagonals(gameboard.board(), 0)) {
+            console.log(gameflow.checkDiagonals(gameboard.board(), 0));
+            break;
+        }
+        if (gameflow.checkDiagonals(gameboard.board(), 2)) {
+            console.log(gameflow.checkDiagonals(gameboard.board(), 2));
+            break;
+        }
     }
     turns++;
-}
-
-function checkGameboard() {
-    console.log("------------------------");
-    let winningCondition = false;
-    let i = 0;
-    while (i <= 8 && !winningCondition) {
-        console.log(`Checking cell ${i} and its possibilities...`);
-        if (i == 0 || i == 3 || i == 6) {
-            console.log("Checking rows...");
-            winningCondition = checkRows(i);
-        }
-        if (i == 0 || i == 1 || i == 2) {
-            console.log("Checking columns...");
-            winningCondition = checkColumns(i);
-        }
-        if (i == 0 || i == 2) {
-            console.log("Checking diagonals...");
-            winningCondition = checkDiagonals(i);
-        }
-        i++;
-    }
-    return winningCondition;
-}
-
-function playerTurns(hP, player) {
-    let play = getPlayerMove(player);
-    while (hP.includes(play.position)) {
-        play = getPlayerMove(player);
-    }
-    hP.push(play.position);
-    gameboard[play.position] = play.mark;
 }
 
 function playGame() {

@@ -86,6 +86,7 @@ function createPlayer(name, mark) {
 const playerOne = createPlayer("Lucca", "X");
 const playerTwo = createPlayer("Begoodey", "O");
 
+let lastPlayer;
 let turns = 1;
 while (turns < 10) {
     let play;
@@ -95,6 +96,7 @@ while (turns < 10) {
         do {
             play = gameflow.playTurn();
         } while (!gameboard.checkCell(play));
+        lastPlayer = 2;
         console.log("Player 2 marks on: " + play);
         gameboard.takePlayerInput(playerTwo.mark, play);
         gameboard.showBoard();
@@ -103,6 +105,7 @@ while (turns < 10) {
         do {
             play = gameflow.playTurn();
         } while (!gameboard.checkCell(play));
+        lastPlayer = 1;
         console.log("Player 1 marks on: " + play);
         gameboard.takePlayerInput(playerOne.mark, play);
         gameboard.showBoard();
@@ -110,59 +113,73 @@ while (turns < 10) {
     if (turns >= 5) {
         console.log("Checking rows");
         if (gameflow.checkRows(gameboard.board(), 0)) {
-            console.log(gameflow.checkRows(gameboard.board(), 0));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
         if (gameflow.checkRows(gameboard.board(), 3)) {
-            console.log(gameflow.checkRows(gameboard.board(), 3));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
         if (gameflow.checkRows(gameboard.board(), 6)) {
-            console.log(gameflow.checkRows(gameboard.board(), 6));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
         console.log("Checking columns");
         if (gameflow.checkColumns(gameboard.board(), 0)) {
-            console.log(gameflow.checkColumns(gameboard.board(), 0));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
         if (gameflow.checkColumns(gameboard.board(), 1)) {
-            console.log(gameflow.checkColumns(gameboard.board(), 1));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
         if (gameflow.checkColumns(gameboard.board(), 2)) {
-            console.log(gameflow.checkColumns(gameboard.board(), 2));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
         console.log("Checking diagonals");
         if (gameflow.checkDiagonals(gameboard.board(), 0)) {
-            console.log(gameflow.checkDiagonals(gameboard.board(), 0));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
         if (gameflow.checkDiagonals(gameboard.board(), 2)) {
-            console.log(gameflow.checkDiagonals(gameboard.board(), 2));
+            if (lastPlayer === 1) {
+                console.log("Player 1 wins!");
+            } else {
+                console.log("Player 2 wins!");
+            }
             break;
         }
     }
     turns++;
+    if (turns == 10) console.log("Tie!");
 }
 
-function playGame() {
-    let historyPlays = [];
-    let i = 1;
-    let winnerFound = false;
-    while (i <= 9 && !winnerFound) {
-        i % 2 == 0
-        ? (console.log("Player Two turn!"), playerTurns(historyPlays, playerTwo))
-        : (console.log("Player One turn!"), playerTurns(historyPlays, playerOne));
-        if (i >= 5) {
-            winnerFound = checkGameboard();
-        }
-        i++;
-    }
-    if (!winnerFound) {
-        console.log("Tie!");
-    } else {
-        console.log("Winner!");
-    }
-}

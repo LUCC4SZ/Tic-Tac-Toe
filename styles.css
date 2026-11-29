@@ -1,0 +1,13 @@
+.board {
+    width: 500px;
+    height: 500px;
+    border: 1px solid black;
+    padding: 0.5em;
+    margin: auto;
+}
+
+.cell {
+    width: 30%;
+    height: 30%;
+    margin: 0.5em;
+}

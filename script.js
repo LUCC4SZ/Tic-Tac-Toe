@@ -81,7 +81,7 @@ const gameflow = (() => {
 
 const boardRender = (() => {
     const board = document.getElementById("board");
-    for (let i = 0; i < 10; i++) {
+    for (let i = 0; i < 9; i++) {
         const cell = document.createElement("button");
         cell.className = "cell";
         board.appendChild(cell);

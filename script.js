@@ -79,6 +79,15 @@ const gameflow = (() => {
     return {playTurn, checkRows, checkColumns, checkDiagonals};
 })();
 
+const boardRender = (() => {
+    const board = document.getElementById("board");
+    for (let i = 0; i < 10; i++) {
+        const cell = document.createElement("button");
+        cell.className = "cell";
+        board.appendChild(cell);
+    }
+})();
+
 function createPlayer(name, mark) {
     return {name, mark};
 }

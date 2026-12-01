@@ -27,8 +27,12 @@ const gameboard = (() => {
 })();
 
 const gameflow = (() => {
-    const playTurn = () => {
-        return Math.floor(Math.random() * 9);
+    const playTurn = (player) => {
+        return player.mark;
+    }
+
+    const checkTurn = (turn) => {
+        return turn;
     }
 
     const checkRows = (board, position) => {
@@ -76,7 +80,7 @@ const gameflow = (() => {
         }
     }
 
-    return {playTurn, checkRows, checkColumns, checkDiagonals};
+    return {playTurn, checkTurn, checkRows, checkColumns, checkDiagonals};
 })();
 
 const boardRender = (() => {
@@ -84,8 +88,9 @@ const boardRender = (() => {
     for (let i = 0; i < 9; i++) {
         const cell = document.createElement("button");
         cell.className = "cell";
-        cell.addEventListener("click", (player) => {
-            cell.innerText = player.mark;
+        cell.addEventListener("click", () => {
+            gameflow.checkTurn
+            cell.innerText = gameflow.playTurn(playerOne);
         });
         board.appendChild(cell);
     }

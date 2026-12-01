@@ -96,9 +96,17 @@ const boardRender = (() => {
         cell.className = "cell";
         cell.id = i;
         cell.addEventListener("click", () => {
-            gameflow.checkTurn()?
-            cell.innerText = gameflow.playTurn(playerOne):
-            cell.innerText = gameflow.playTurn(playerTwo);
+            if (gameflow.checkTurn()) {
+                cell.innerText = gameflow.playTurn(playerOne);
+                gameboard.takePlayerInput(playerOne.mark, cell.id);
+            } else {
+                cell.innerText = gameflow.playTurn(playerTwo);
+                gameboard.takePlayerInput(playerTwo.mark, cell.id);
+            }
+            gameboard.showBoard();
+            gameflow.checkRows(gameboard.board(), cell.id)?
+            console.log("Winner"):
+            console.log("Loser");
             gameflow.changeTurn();
         });
         board.appendChild(cell);

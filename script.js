@@ -94,13 +94,12 @@ const boardRender = (() => {
     for (let i = 0; i < 9; i++) {
         const cell = document.createElement("button");
         cell.className = "cell";
+        cell.id = i;
         cell.addEventListener("click", () => {
-            console.log(gameflow.checkTurn());
             gameflow.checkTurn()?
             cell.innerText = gameflow.playTurn(playerOne):
             cell.innerText = gameflow.playTurn(playerTwo);
             gameflow.changeTurn();
-            console.log(gameflow.checkTurn());
         });
         board.appendChild(cell);
     }

@@ -104,7 +104,7 @@ const boardRender = (() => {
                 gameboard.takePlayerInput(playerTwo.mark, cell.id);
             }
             gameboard.showBoard();
-            gameflow.checkRows(gameboard.board(), cell.id)?
+            gameflow.checkRows(gameboard.board(), Number(cell.id))?
             console.log("Winner"):
             console.log("Loser");
             gameflow.changeTurn();

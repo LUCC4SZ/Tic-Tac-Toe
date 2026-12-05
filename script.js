@@ -86,7 +86,50 @@ const gameflow = (() => {
         }
     }
 
-    return {playTurn, checkTurn, changeTurn, checkRows, checkColumns, checkDiagonals};
+    const checks = (board) => {
+        let winnerFound = false;
+        let cont = 0;
+        while (cont < 9 && !winnerFound) {
+            switch (cont) {
+                case 0:
+                    checkRows(board, 0)?
+                    winnerFound = true:
+                    checkColumns(board, 0)?
+                    winnerFound = true:
+                    checkDiagonals(board, 0)?
+                    winnerFound = true:
+                    winnerFound = false;
+                    break;
+                case 1:
+                    checkColumns(board, 1)?
+                    winnerFound = true:
+                    winnerFound = false;
+                    break;
+                case 2:
+                    checkColumns(board, 2)?
+                    winnerFound = true:
+                    checkDiagonals(board, 2)?
+                    winnerFound = true:
+                    winnerFound = false;
+                    break;
+                case 3:
+                    checkRows(board, 3)?
+                    winnerFound = true:
+                    winnerFound = false;
+                    break;
+                case 6:
+                    checkRows(board, 6)?
+                    winnerFound = true:
+                    winnerFound = false;
+                default:
+                    break;
+            }
+            cont++;
+        }
+        return winnerFound;
+    }
+
+    return {playTurn, checks, checkTurn, changeTurn};
 })();
 
 const boardRender = (() => {
@@ -104,7 +147,7 @@ const boardRender = (() => {
                 gameboard.takePlayerInput(playerTwo.mark, cell.id);
             }
             gameboard.showBoard();
-            gameflow.checkRows(gameboard.board(), Number(cell.id))?
+            gameflow.checks(gameboard.board())?
             console.log("Winner"):
             console.log("Loser");
             gameflow.changeTurn();

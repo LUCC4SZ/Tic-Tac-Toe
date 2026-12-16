@@ -28,6 +28,7 @@ const gameboard = (() => {
 
 const gameflow = (() => {
     let turn = true;
+    let ongoingGame = true;
 
     const playTurn = (player) => {
         return player.mark;
@@ -129,7 +130,17 @@ const gameflow = (() => {
         return winnerFound;
     }
 
-    return {playTurn, checks, checkTurn, changeTurn};
+    const checkOngoinGame = () => {
+        return ongoingGame;
+    }
+
+    const stopGame = (wincon) => {
+        wincon?
+        ongoingGame = false:
+        ongoingGame = true;
+    }
+
+    return {playTurn, checks, checkTurn, changeTurn, checkOngoinGame, stopGame};
 })();
 
 const boardRender = (() => {
@@ -139,18 +150,21 @@ const boardRender = (() => {
         cell.className = "cell";
         cell.id = i;
         cell.addEventListener("click", () => {
-            if (gameflow.checkTurn()) {
-                cell.innerText = gameflow.playTurn(playerOne);
-                gameboard.takePlayerInput(playerOne.mark, cell.id);
-            } else {
-                cell.innerText = gameflow.playTurn(playerTwo);
-                gameboard.takePlayerInput(playerTwo.mark, cell.id);
+            if (gameflow.checkOngoinGame()) {
+                let winner;
+                if (gameflow.checkTurn()) {
+                    cell.innerText = gameflow.playTurn(playerOne);
+                    gameboard.takePlayerInput(playerOne.mark, cell.id);
+                } else {
+                    cell.innerText = gameflow.playTurn(playerTwo);
+                    gameboard.takePlayerInput(playerTwo.mark, cell.id);
+                }
+                gameflow.checks(gameboard.board())?
+                winner = true:
+                winner = false;
+                gameflow.stopGame(winner);
+                gameflow.changeTurn();
             }
-            gameboard.showBoard();
-            gameflow.checks(gameboard.board())?
-            console.log("Winner"):
-            console.log("Loser");
-            gameflow.changeTurn();
         });
         board.appendChild(cell);
     }

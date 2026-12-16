@@ -23,12 +23,17 @@ const gameboard = (() => {
         cells[position] = mark;
     }
 
-    return {board, showBoard, checkCell, takePlayerInput};
+    const boardState = () => {
+        return cells.includes(undefined);
+    }
+
+    return {board, showBoard, checkCell, takePlayerInput, boardState};
 })();
 
 const gameflow = (() => {
     let turn = true;
     let ongoingGame = true;
+    let state = true;
 
     const playTurn = (player) => {
         return player.mark;
@@ -140,7 +145,15 @@ const gameflow = (() => {
         ongoingGame = true;
     }
 
-    return {playTurn, checks, checkTurn, changeTurn, checkOngoinGame, stopGame};
+    const updateFullBoard = () => {
+        state = gameboard.boardState();
+    }
+
+    const checkFullBoard = () => {
+        return state;
+    }
+
+    return {playTurn, checks, checkTurn, changeTurn, checkOngoinGame, stopGame, updateFullBoard, checkFullBoard};
 })();
 
 const boardRender = (() => {
@@ -150,7 +163,7 @@ const boardRender = (() => {
         cell.className = "cell";
         cell.id = i;
         cell.addEventListener("click", () => {
-            if (gameflow.checkOngoinGame()) {
+            if (gameflow.checkOngoinGame() && gameflow.checkFullBoard()) {
                 let winner;
                 if (gameflow.checkTurn()) {
                     cell.innerText = gameflow.playTurn(playerOne);

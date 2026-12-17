@@ -33,7 +33,7 @@ const gameboard = (() => {
 const gameflow = (() => {
     let turn = true;
     let ongoingGame = true;
-    let state = true;
+    let isFull;
 
     const playTurn = (player) => {
         return player.mark;
@@ -145,15 +145,16 @@ const gameflow = (() => {
         ongoingGame = true;
     }
 
-    const updateFullBoard = () => {
-        state = gameboard.boardState();
-    }
-
     const checkFullBoard = () => {
-        return state;
+        if (gameboard.board().length === 9 && !gameboard.boardState()) {
+            isFull = true;
+        } else {
+            isFull = false;
+        }
+        return isFull;
     }
 
-    return {playTurn, checks, checkTurn, changeTurn, checkOngoinGame, stopGame, updateFullBoard, checkFullBoard};
+    return {playTurn, checks, checkTurn, changeTurn, checkOngoinGame, stopGame, checkFullBoard};
 })();
 
 const boardRender = (() => {
@@ -172,9 +173,7 @@ const boardRender = (() => {
                     cell.innerText = gameflow.playTurn(playerTwo);
                     gameboard.takePlayerInput(playerTwo.mark, cell.id);
                 }
-                gameflow.checks(gameboard.board())?
-                winner = true:
-                winner = false;
+                gameflow.checks(gameboard.board())? winner = true: winner = false;
                 gameflow.stopGame(winner);
                 gameflow.changeTurn();
             }

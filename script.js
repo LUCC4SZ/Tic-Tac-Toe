@@ -163,7 +163,7 @@ const boardRender = (() => {
         cell.className = "cell";
         cell.id = i;
         cell.addEventListener("click", () => {
-            if (gameflow.checkOngoinGame() && gameflow.checkFullBoard()) {
+            if (gameflow.checkOngoinGame() && cell.innerText == "") {
                 let winner;
                 if (gameflow.checkTurn()) {
                     cell.innerText = gameflow.playTurn(playerOne);

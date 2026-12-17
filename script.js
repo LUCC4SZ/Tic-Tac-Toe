@@ -1,3 +1,5 @@
+const board = document.getElementById("board");
+
 const gameboard = (() => {
     const cells = [];
 
@@ -158,7 +160,6 @@ const gameflow = (() => {
 })();
 
 const boardRender = (() => {
-    const board = document.getElementById("board");
     for (let i = 0; i < 9; i++) {
         const cell = document.createElement("button");
         cell.className = "cell";
@@ -180,6 +181,18 @@ const boardRender = (() => {
         });
         board.appendChild(cell);
     }
+    const cellInformation = () => {
+        board.
+    }
+
+    return {cellInformation};
+})();
+boardRender.cellInformation();
+console.log(board.childNodes);
+console.log(board.children);
+const endScreen = (() => {
+    const screen = document.createElement("div");
+    screen.style.border = "1px solid black";
 })();
 
 function createPlayer(name, mark) {

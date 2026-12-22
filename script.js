@@ -181,15 +181,8 @@ const boardRender = (() => {
         });
         board.appendChild(cell);
     }
-    const cellInformation = () => {
-        board.
-    }
-
-    return {cellInformation};
 })();
-boardRender.cellInformation();
-console.log(board.childNodes);
-console.log(board.children);
+
 const endScreen = (() => {
     const screen = document.createElement("div");
     screen.style.border = "1px solid black";

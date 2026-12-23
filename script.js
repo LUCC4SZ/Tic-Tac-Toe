@@ -35,7 +35,7 @@ const gameboard = (() => {
 const gameflow = (() => {
     let turn = true;
     let ongoingGame = true;
-    let isFull;
+    let isFull = false;
 
     const playTurn = (player) => {
         return player.mark;
@@ -142,9 +142,7 @@ const gameflow = (() => {
     }
 
     const stopGame = (wincon) => {
-        wincon?
-        ongoingGame = false:
-        ongoingGame = true;
+        wincon? ongoingGame = false: ongoingGame = true;
     }
 
     const checkFullBoard = () => {
@@ -177,10 +175,22 @@ const boardRender = (() => {
                 gameflow.checks(gameboard.board())? winner = true: winner = false;
                 gameflow.stopGame(winner);
                 gameflow.changeTurn();
+                gameflow.checkFullBoard();
+                endScreen.addEndScreen();
             }
         });
         board.appendChild(cell);
     }
+})();
+
+const endScreen = (() => {
+    const endScreenDialog = document.createElement("div");
+    endScreenDialog.style = "border: 1px solid black; width: 100px; height: 100px;";
+    const addEndScreen = () => {
+        if (!gameflow.checkOngoinGame() || gameflow.checkFullBoard()) board.appendChild(endScreenDialog);
+    }
+
+    return {addEndScreen};
 })();
 
 function createPlayer(name, mark) {

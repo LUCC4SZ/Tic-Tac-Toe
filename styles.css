@@ -14,7 +14,9 @@
 }
 
 .end-screen {
-    width: 500px;
-    height: 500px;
+    width: 150px;
+    height: 150px;
+    margin: auto;
     border: 1px solid black;
+    text-align: center;
 }

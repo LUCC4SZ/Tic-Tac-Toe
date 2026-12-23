@@ -192,20 +192,37 @@ const boardRender = (() => {
 
 const startScreen = (() => {
     const startScreenDialog = document.createElement("div");
-    startScreenDialog.className = "start-screen";
-    startScreenDialog.style = "border: 1px solid black; width: 500px; height: 500px;";
     const playerCreationMenu = document.createElement("form");
     const playerNameLabel = document.createElement("label");
     const playerNameField = document.createElement("input");
     const playerMarkOptionOne = document.createElement("button");
     const playerMarkOptionTwo = document.createElement("button");
+    const createPlayerButton = document.createElement("button");
+
+    startScreenDialog.className = "start-screen";
+    startScreenDialog.style = "border: 1px solid black; width: 500px; height: 500px;";
     playerNameLabel.innerText = "Input your name";
+    playerNameField.required = true;
     playerMarkOptionOne.innerText = "X";
+
+    playerMarkOptionOne.addEventListener(("click"), (e) => {
+        e.preventDefault();
+    });
     playerMarkOptionTwo.innerText = "O";
+    playerMarkOptionTwo.addEventListener(("click"), (e) => {
+        e.preventDefault();
+    });
+
+    createPlayerButton.innerText = "Create player";
+    createPlayerButton.addEventListener(("click"), () => {
+        
+    })
+
     playerCreationMenu.appendChild(playerNameLabel);
     playerCreationMenu.appendChild(playerNameField);
     playerCreationMenu.appendChild(playerMarkOptionOne);
     playerCreationMenu.appendChild(playerMarkOptionTwo);
+    playerCreationMenu.appendChild(createPlayerButton);
     startScreenDialog.appendChild(playerCreationMenu);
     body.removeChild(board);
     body.appendChild(startScreenDialog);

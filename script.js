@@ -1,4 +1,5 @@
 const board = document.getElementById("board");
+const body = document.getElementById("body");
 
 const gameboard = (() => {
     const cells = [];
@@ -187,7 +188,7 @@ const endScreen = (() => {
     const endScreenDialog = document.createElement("div");
     endScreenDialog.style = "border: 1px solid black; width: 100px; height: 100px;";
     const addEndScreen = () => {
-        if (!gameflow.checkOngoinGame() || gameflow.checkFullBoard()) board.appendChild(endScreenDialog);
+        if (!gameflow.checkOngoinGame() || gameflow.checkFullBoard()) body.appendChild(endScreenDialog);
     }
 
     return {addEndScreen};

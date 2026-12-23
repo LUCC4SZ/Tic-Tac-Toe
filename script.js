@@ -30,7 +30,13 @@ const gameboard = (() => {
         return cells.includes(undefined);
     }
 
-    return {board, showBoard, checkCell, takePlayerInput, boardState};
+    const checkLastPlayed = () => {
+        const lastPlayed = cells.pop();
+        cells.push(lastPlayed);
+        return lastPlayed;
+    }
+
+    return {board, showBoard, checkCell, takePlayerInput, boardState, checkLastPlayed};
 })();
 
 const gameflow = (() => {
@@ -191,7 +197,11 @@ const endScreen = (() => {
         const text = document.createElement("p");
         if (!gameflow.checkOngoinGame()) {
             body.removeChild(board);
-            text.innerText = `Winner: ${playerOne.name}!`;
+            if (playerOne.mark == gameboard.checkLastPlayed()) {
+                text.innerText = `Winner: ${playerOne.name}!`;
+            } else {
+                text.innerText = `Winner: ${playerTwo.name}!`;
+            }
             endScreenDialog.appendChild(text);
             body.appendChild(endScreenDialog);
         }

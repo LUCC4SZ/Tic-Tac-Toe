@@ -191,6 +191,7 @@ const boardRender = (() => {
 })();
 
 const startScreen = (() => {
+    let playerPlaceholder = {playerNamePlaceholder: "", playerMarkPlaceholder: ""};
     const startScreenDialog = document.createElement("div");
     const playerCreationMenu = document.createElement("form");
     const playerNameLabel = document.createElement("label");
@@ -207,15 +208,20 @@ const startScreen = (() => {
 
     playerMarkOptionOne.addEventListener(("click"), (e) => {
         e.preventDefault();
+        playerPlaceholder.playerMarkPlaceholder = playerMarkOptionOne.innerText;
     });
     playerMarkOptionTwo.innerText = "O";
     playerMarkOptionTwo.addEventListener(("click"), (e) => {
         e.preventDefault();
+        playerPlaceholder.playerMarkPlaceholder = playerMarkOptionTwo.innerText;
     });
 
     createPlayerButton.innerText = "Create player";
-    createPlayerButton.addEventListener(("click"), () => {
-        
+    createPlayerButton.addEventListener(("click"), (e) => {
+        playerPlaceholder.playerNamePlaceholder = playerNameField.value;
+        createPlayer.setPlayer(playerPlaceholder);
+        console.log(createPlayer.getPlayer());
+        e.preventDefault();
     })
 
     playerCreationMenu.appendChild(playerNameLabel);
@@ -254,9 +260,24 @@ const endScreen = (() => {
     return {addEndScreen};
 })();
 
-function createPlayer(name, mark) {
-    return {name, mark};
-}
+const createPlayer = (() => {
+    const player = {playerName: "", playerMark: ""};
 
-const playerOne = createPlayer("Lucca", "X");
-const playerTwo = createPlayer("Begoodey", "O");
+    const setPlayer = (playerInput) => {
+        player.playerName = playerInput.playerNamePlaceholder;
+        player.playerMark = playerInput.playerMarkPlaceholder;
+    }
+
+    const getPlayer = () => {
+        return player;
+    }
+
+    return {setPlayer, getPlayer};
+})();
+
+// function createPlayer(name, mark) {
+//     return {name, mark};
+// }
+
+// const playerOne = createPlayer("Lucca", "X");
+// const playerTwo = createPlayer("Begoodey", "O");

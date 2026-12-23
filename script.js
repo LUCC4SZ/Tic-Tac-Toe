@@ -188,7 +188,19 @@ const endScreen = (() => {
     const endScreenDialog = document.createElement("div");
     endScreenDialog.className = "end-screen";
     const addEndScreen = () => {
-        if (!gameflow.checkOngoinGame() || gameflow.checkFullBoard()) body.appendChild(endScreenDialog);
+        const text = document.createElement("p");
+        if (!gameflow.checkOngoinGame()) {
+            body.removeChild(board);
+            text.innerText = `Winner: ${playerOne.name}!`;
+            endScreenDialog.appendChild(text);
+            body.appendChild(endScreenDialog);
+        }
+        if (gameflow.checkFullBoard()) {
+            body.removeChild(board);
+            text.innerText = "Tie!";
+            endScreenDialog.appendChild(text);
+            body.appendChild(endScreenDialog);
+        }
     }
 
     return {addEndScreen};

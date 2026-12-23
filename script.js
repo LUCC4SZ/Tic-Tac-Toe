@@ -186,7 +186,7 @@ const boardRender = (() => {
 
 const endScreen = (() => {
     const endScreenDialog = document.createElement("div");
-    endScreenDialog.style = "border: 1px solid black; width: 100px; height: 100px;";
+    endScreenDialog.className = "end-screen";
     const addEndScreen = () => {
         if (!gameflow.checkOngoinGame() || gameflow.checkFullBoard()) body.appendChild(endScreenDialog);
     }

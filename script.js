@@ -190,6 +190,27 @@ const boardRender = (() => {
     }
 })();
 
+const startScreen = (() => {
+    const startScreenDialog = document.createElement("div");
+    startScreenDialog.className = "start-screen";
+    startScreenDialog.style = "border: 1px solid black; width: 500px; height: 500px;";
+    const playerCreationMenu = document.createElement("form");
+    const playerNameLabel = document.createElement("label");
+    const playerNameField = document.createElement("input");
+    const playerMarkOptionOne = document.createElement("button");
+    const playerMarkOptionTwo = document.createElement("button");
+    playerNameLabel.innerText = "Input your name";
+    playerMarkOptionOne.innerText = "X";
+    playerMarkOptionTwo.innerText = "O";
+    playerCreationMenu.appendChild(playerNameLabel);
+    playerCreationMenu.appendChild(playerNameField);
+    playerCreationMenu.appendChild(playerMarkOptionOne);
+    playerCreationMenu.appendChild(playerMarkOptionTwo);
+    startScreenDialog.appendChild(playerCreationMenu);
+    body.removeChild(board);
+    body.appendChild(startScreenDialog);
+})();
+
 const endScreen = (() => {
     const endScreenDialog = document.createElement("div");
     endScreenDialog.className = "end-screen";

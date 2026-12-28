@@ -191,43 +191,53 @@ const boardRender = (() => {
 })();
 
 const startScreen = (() => {
-    let playerPlaceholder = {playerNamePlaceholder: "", playerMarkPlaceholder: ""};
+    let playerName;
+    let playerMark;
+    let flag = true;
     const startScreenDialog = document.createElement("div");
     const playerCreationMenu = document.createElement("form");
     const playerNameLabel = document.createElement("label");
     const playerNameField = document.createElement("input");
-    const playerMarkOptionOne = document.createElement("button");
-    const playerMarkOptionTwo = document.createElement("button");
+    const crossButton = document.createElement("button");
+    const circleButton = document.createElement("button");
     const createPlayerButton = document.createElement("button");
 
     startScreenDialog.className = "start-screen";
     startScreenDialog.style = "border: 1px solid black; width: 500px; height: 500px;";
     playerNameLabel.innerText = "Input your name";
     playerNameField.required = true;
-    playerMarkOptionOne.innerText = "X";
 
-    playerMarkOptionOne.addEventListener(("click"), (e) => {
+    crossButton.innerText = "X";
+    crossButton.addEventListener(("click"), (e) => {
         e.preventDefault();
-        playerPlaceholder.playerMarkPlaceholder = playerMarkOptionOne.innerText;
+        playerMark = crossButton.innerText;
     });
-    playerMarkOptionTwo.innerText = "O";
-    playerMarkOptionTwo.addEventListener(("click"), (e) => {
+
+    circleButton.innerText = "O";
+    circleButton.addEventListener(("click"), (e) => {
         e.preventDefault();
-        playerPlaceholder.playerMarkPlaceholder = playerMarkOptionTwo.innerText;
+        playerMark = circleButton.innerText;
     });
 
     createPlayerButton.innerText = "Create player";
     createPlayerButton.addEventListener(("click"), (e) => {
-        playerPlaceholder.playerNamePlaceholder = playerNameField.value;
-        createPlayer.setPlayer(playerPlaceholder);
-        console.log(createPlayer.getPlayer());
         e.preventDefault();
+        playerName = playerNameField.value;
+        if (flag) {
+            playerOne = createPlayer(playerName, playerMark);
+        } else {
+            playerTwo = createPlayer(playerName, playerMark);
+            body.removeChild(startScreenDialog);
+            body.appendChild(board);
+        }
+        flag = !flag;
+        playerNameField.value = '';
     })
 
     playerCreationMenu.appendChild(playerNameLabel);
     playerCreationMenu.appendChild(playerNameField);
-    playerCreationMenu.appendChild(playerMarkOptionOne);
-    playerCreationMenu.appendChild(playerMarkOptionTwo);
+    playerCreationMenu.appendChild(crossButton);
+    playerCreationMenu.appendChild(circleButton);
     playerCreationMenu.appendChild(createPlayerButton);
     startScreenDialog.appendChild(playerCreationMenu);
     body.removeChild(board);
@@ -260,24 +270,9 @@ const endScreen = (() => {
     return {addEndScreen};
 })();
 
-const createPlayer = (() => {
-    const player = {playerName: "", playerMark: ""};
+function createPlayer(name, mark) {
+    return {name, mark};
+}
 
-    const setPlayer = (playerInput) => {
-        player.playerName = playerInput.playerNamePlaceholder;
-        player.playerMark = playerInput.playerMarkPlaceholder;
-    }
-
-    const getPlayer = () => {
-        return player;
-    }
-
-    return {setPlayer, getPlayer};
-})();
-
-// function createPlayer(name, mark) {
-//     return {name, mark};
-// }
-
-// const playerOne = createPlayer("Lucca", "X");
-// const playerTwo = createPlayer("Begoodey", "O");
+let playerOne;
+let playerTwo;

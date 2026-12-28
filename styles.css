@@ -13,10 +13,18 @@
     margin: 0.5em;
 }
 
+.start-screen,
 .end-screen {
     width: 150px;
-    height: 150px;
+    height: auto;
     margin: auto;
+    padding: 0.4rem;
     border: 1px solid black;
     text-align: center;
+}
+
+.start-screen form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.8rem;
 }

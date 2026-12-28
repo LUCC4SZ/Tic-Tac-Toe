@@ -195,7 +195,6 @@ const startScreen = (() => {
     const createPlayerButton = document.createElement("button");
 
     startScreenDialog.className = "start-screen";
-    startScreenDialog.style = "border: 1px solid black; width: 500px; height: 500px;";
     playerNameLabel.innerText = "Input your name";
     playerNameField.required = true;
 

@@ -1,25 +1,18 @@
-const board = document.getElementById("board");
 const body = document.getElementById("body");
+const board = document.getElementById("board");
+
+function createPlayer(name, mark) {
+    return {name, mark};
+}
+
+let playerOne;
+let playerTwo;
 
 const gameboard = (() => {
     const cells = [];
 
     const board = () => {
         return cells;
-    }
-
-    const showBoard = () => {
-        console.log("-------------------------------------");
-        console.log(`|${cells[0]}|${cells[1]}|${cells[2]}|`);
-        console.log(`|${cells[3]}|${cells[4]}|${cells[5]}|`);
-        console.log(`|${cells[6]}|${cells[7]}|${cells[8]}|`);
-        console.log("-------------------------------------");
-    }
-
-    const checkCell = (cellPosition) => {
-        let validPosition;
-        cells[cellPosition] == undefined? validPosition = true: validPosition = false;
-        return validPosition;
     }
 
     const takePlayerInput = (mark, position) => {
@@ -36,7 +29,7 @@ const gameboard = (() => {
         return lastPlayed;
     }
 
-    return {board, showBoard, checkCell, takePlayerInput, boardState, checkLastPlayed};
+    return {board, takePlayerInput, boardState, checkLastPlayed};
 })();
 
 const gameflow = (() => {
@@ -182,7 +175,6 @@ const boardRender = (() => {
                 gameflow.checks(gameboard.board())? winner = true: winner = false;
                 gameflow.stopGame(winner);
                 gameflow.changeTurn();
-                gameflow.checkFullBoard();
                 endScreen.addEndScreen();
             }
         });
@@ -210,12 +202,16 @@ const startScreen = (() => {
     crossButton.innerText = "X";
     crossButton.addEventListener(("click"), (e) => {
         e.preventDefault();
+        crossButton.disabled = true;
+        circleButton.disabled = false;
         playerMark = crossButton.innerText;
     });
 
     circleButton.innerText = "O";
     circleButton.addEventListener(("click"), (e) => {
         e.preventDefault();
+        crossButton.disabled = false;
+        circleButton.disabled = true;
         playerMark = circleButton.innerText;
     });
 
@@ -266,13 +262,5 @@ const endScreen = (() => {
             body.appendChild(endScreenDialog);
         }
     }
-
     return {addEndScreen};
 })();
-
-function createPlayer(name, mark) {
-    return {name, mark};
-}
-
-let playerOne;
-let playerTwo;
